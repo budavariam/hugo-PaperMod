@@ -28,6 +28,10 @@
     gap: 0.2rem;
 }
 
+.post-meta .edit-post {
+    color: var(--secondary);
+}
+
 .breadcrumbs a {
     font-size: 16px;
 }
@@ -134,6 +138,10 @@ details li ul {
 
 .post-tags li {
     display: inline-block;
+}
+
+.addthis_inline_share_toolbox {
+    margin: 10px 0;
 }
 
 .post-tags a,

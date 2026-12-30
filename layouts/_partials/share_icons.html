@@ -13,6 +13,11 @@
 {{- $ShareButtons := (.Param "ShareButtons")}}
 {{- with $ShareButtons }}{{ $custom = true }}{{ end }}
 
+{{- if site.Params.addthisurl }}
+<!-- Go to www.addthis.com/dashboard to customize your tools -->
+<div class="addthis_inline_share_toolbox"></div>
+<script type="text/javascript" src="{{ site.Params.addthisurl | absLangURL }}"></script>
+{{- else }}
 <ul class="share-buttons">
     {{- if (or (cond ($custom) (in $ShareButtons "x") (true)) (cond ($custom) (in $ShareButtons "twitter") (true))) }}
     <li>
@@ -93,3 +98,4 @@
     </li>
     {{- end }}
 </ul>
+{{- end }}

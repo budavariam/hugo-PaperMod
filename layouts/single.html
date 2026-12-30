@@ -29,6 +29,8 @@
     {{- end }}
   </header>
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
+  {{- /* a post's own cover.hidden wins over the site-wide cover.hiddenInSingle */}}
+  {{- with .Params.cover }}{{ if isset . "hidden" }}{{ $isHidden = .hidden }}{{ end }}{{ end }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}
   {{- if (.Param "ShowToc") }}
   {{- partial "toc.html" . }}
@@ -59,9 +61,15 @@
     {{- end }}
   </footer>
 
+  {{- if (and site.Params.convertkit (ne .Params.disableConvertkit true)) }}
+  <script async data-uid="{{ site.Params.convertkit.uid }}" src="{{ site.Params.convertkit.url }}"></script>
+  {{- end }}
+
   {{- if (.Param "comments") }}
   {{- partial "comments.html" . }}
   {{- end }}
+
+  {{ partial "adsense-multiplex.html" $ }}
 </article>
 
 {{- end }}{{/* end main */}}

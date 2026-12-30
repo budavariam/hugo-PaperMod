@@ -46,6 +46,8 @@
 {{- end }}
 {{- end -}}
 
+<script src="https://kit.fontawesome.com/68da183384.js" crossorigin="anonymous"></script>
+
 {{- /* Favicons */}}
 <link rel="icon" href="{{ site.Params.assets.favicon | default "favicon.ico" | absURL }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ site.Params.assets.favicon16x16 | default "favicon-16x16.png" | absURL }}">
@@ -144,6 +146,7 @@
 {{- end }}
 
 {{- partial "extend_head.html" . -}}
+{{- partial "templates/google-tag-manager-head.html" $ }}
 
 {{- /* Misc */}}
 {{- if hugo.IsProduction | or (eq site.Params.env "production") }}
@@ -151,4 +154,6 @@
 {{- partial "templates/opengraph.html" . }}
 {{- partial "templates/twitter_cards.html" . }}
 {{- partial "templates/schema_json.html" . }}
+{{- partial "templates/logrocket.html" . }}
+{{- partial "templates/adsense.html" . }}
 {{- end -}}

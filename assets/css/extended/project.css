@@ -1,0 +1,86 @@
+.projects {
+  list-style-type: none;
+}
+
+.project {
+  margin: 0.5em 0 1em 25px;
+  display: flex;
+  gap: 1rem 2rem;
+}
+
+.project-metadata {
+  flex: 1;
+}
+
+.project-image {
+  flex-shrink: 0;
+  width: 200px;
+  height: 100px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.project-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: 0.3s;
+  filter: grayscale(100%);
+}
+.project-image > img:hover {
+  transition: 0.3s;
+  filter: grayscale(0%);
+}
+
+@media (max-width: 500px) {
+  /* below a certain size move the images on top of the text instead of next to it */
+  .project {
+    flex-direction: column;
+  }
+  .project > .project-image {
+      width: 100%;
+  }
+}
+
+.project-description {
+    line-height: 1.3em;
+}
+
+.project-description > a {
+    text-decoration: underline;
+    font-size: smaller;
+}
+
+.project-source > a {
+  margin-right: 5px;
+}
+
+.project-tech-stack {
+  font-size: small;
+  color: gray;
+}
+
+ul.project-legend {
+  list-style-type: none;
+}
+
+.project-legend a {
+  text-decoration: underline;
+}
+
+.legend-icon {
+  display: inline-block;
+  text-align: center;
+  width: 30px;
+  margin: 0 5px;
+}
+
+.project-source>a>i {
+  /* transition: 0.3s; */
+  /* filter: invert(0); */
+}
+.project-source>a:hover>i {
+  /* transition: 0.3s; */
+  filter: invert(0.3);
+}

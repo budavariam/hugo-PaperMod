@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 .main {
     position: relative;
     min-height: calc(100vh - var(--header-height) - var(--footer-height));
@@ -63,4 +67,67 @@ pre {
 div.highlight:hover .copy-code,
 pre:hover .copy-code {
     display: block;
+}
+
+[data-theme="dark"] .logo a img,
+[data-theme="dark"] .social-icons {
+    filter: brightness(0.7);
+}
+
+/* Use my theme colors for embedded gist, to look better in dark mode */
+.gist.gist {
+    color: var(--primary);
+}
+.gist.gist .gist-data {
+    background-color: var(--theme);
+}
+.gist.gist .markdown-body blockquote {
+    color: var(--secondary);
+}
+.gist.gist .markdown-body code,
+.gist.gist .markdown-body tt {
+    background-color: var(--code-bg)
+}
+
+/* my convertkit overrides */
+.formkit-form.formkit-form[data-uid="7d9354cde4"][min-width~="700"] [data-style="clean"], 
+.formkit-form.formkit-form[data-uid="7d9354cde4"][min-width~="800"] [data-style="clean"] {
+    padding: 0;
+}
+
+.formkit-form.formkit-form[data-uid="7d9354cde4"] {
+    margin: 20px 0;
+    max-width: initial;
+}
+.formkit-form.formkit-form[data-uid="7d9354cde4"] .formkit-submit {
+    color: var(--secondary) !important;
+    background: var(--code-bg) !important;
+}
+
+.formkit-form.formkit-form[data-uid="7d9354cde4"] .formkit-button > span, 
+.formkit-form.formkit-form[data-uid="7d9354cde4"] .formkit-submit > span {
+    padding: 12px;
+}
+
+#disqus_thread {
+    background-color: var(--code-bg);
+    border-radius: var(--radius);
+    padding: 12px; /* same as it convertkit */
+}
+
+.formkit-form.formkit-form[data-uid="7d9354cde4"]::after {
+    content: "Privacy Policy: I'll only use your address to send broadcast messages about my new content.";
+    color: var(--secondary);
+    font-size: x-small;
+}
+
+:root:not([data-theme="dark"]) .imgtheme-dark {
+    display: none !important;
+}
+[data-theme="dark"] .imgtheme-light {
+    display: none !important;
+}
+
+.underlined {
+    text-decoration: underline;
 }

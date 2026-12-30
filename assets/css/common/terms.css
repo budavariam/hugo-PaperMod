@@ -16,4 +16,6 @@
     background: var(--tertiary);
     border-radius: var(--radius);
     transition: transform 0.1s;
+    /* rarely used tags get a fainter background; the text stays at full contrast (WCAG AA >= 7:1 in both themes) */
+    background: color-mix(in srgb, var(--tertiary) calc(40% + 60% * var(--terms-tag-scale, 1) / var(--terms-tag-max, 1)), transparent);
 }

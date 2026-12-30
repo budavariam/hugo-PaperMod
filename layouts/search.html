@@ -23,7 +23,20 @@
 <div id="searchbox" class="searchbox">
     <input id="searchInput" disabled placeholder="{{ .Params.placeholder | default (printf "%s ↵" .Title) }}"
         aria-label="search" type="search" autocomplete="off" maxlength="64">
-    <ul id="searchResults" class="searchResults" aria-label="search results"></ul>
+    <ul id="searchResults" class="searchResults" aria-label="search results">
+        {{ $featured_posts := site.Taxonomies.featured.home }}
+        {{ range $index, $Post := $featured_posts }}
+        <li class="post-entry">
+            <header class="entry-header">
+            {{ $Post.Name }}&nbsp;»
+            </header>
+            <a class="entry-link" href="{{ $Post.Permalink }}" aria-label="{{ $Post.Name }}"></a>
+            {{ with $Post.Summary | plainify }}
+            <div class="search-summary">{{ . }}</div>
+            {{ end }}
+        </li>
+        {{ end }}
+    </ul>
 </div>
 
 {{- end }}{{/* end main */}}

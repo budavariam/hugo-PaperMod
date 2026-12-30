@@ -5,8 +5,9 @@
     max-width: calc(var(--nav-width) + var(--gap) * 2);
     margin: auto;
     line-height: var(--header-height);
-    padding: 0 var(--gap);
+    padding: 20px var(--gap);
     column-gap: var(--gap);
+    border-bottom: 1px solid var(--border);
 }
 
 .header-nav a {
@@ -25,8 +26,9 @@
 }
 
 .logo a {
-    font-size: 24px;
-    font-weight: 700;
+    font-size: 28px;
+    font-weight: 300;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     display: flex;
     align-items: center;
     column-gap: 0.55rem;
@@ -36,6 +38,13 @@
 .logo a svg {
     pointer-events: none;
     border-radius: 6px;
+}
+
+.site-description {
+    margin: 0;
+    color: var(--secondary);
+    font-size: 16px;
+    line-height: 1;
 }
 
 .theme-toggle {
@@ -62,6 +71,16 @@
     min-height: inherit;
     align-items: center;
     display: inline-flex;
+}
+
+/* switches live inside the menu: keep them as tall as the menu links, so they line up with the text */
+.menu .logo-switches {
+    min-height: 0;
+    height: var(--header-height);
+}
+
+.menu .logo-switches > * {
+    min-height: 0;
 }
 
 .nav-sep {
